@@ -1,0 +1,30 @@
+Copyright (c) 2026 The authors of "Packet-based Botnet Detection in an Adversarial Environment".
+All rights reserved.
+
+This repository (source code, configuration files and adversarial samples) is
+published only so that the experiments and results of the paper above can be
+reviewed and verified.
+
+Permission is granted to download, read and run the contents of this repository
+solely for the purpose of reviewing, checking or reproducing the results of that
+paper.
+
+No other rights are granted. In particular, without prior written permission of
+the authors, you may not:
+  - use the contents, in whole or in part, for any other purpose, including
+    other research, teaching or commercial products and services;
+  - modify the contents or create derivative works based on them, except for
+    changes needed only to run the experiments of the paper;
+  - copy, redistribute, publish, sublicense or sell the contents, in original
+    or modified form.
+
+The adversarial samples are derived from the datasets CIC-IDS2017, TII-SSRC-23
+and CESNET-CC25; their use is additionally subject to the terms of these
+datasets. Third-party libraries listed in requirements.txt are subject to their
+own licenses.
+
+THE CONTENTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE CONTENTS OR THEIR USE.

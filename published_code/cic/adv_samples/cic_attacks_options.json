@@ -1,0 +1,47 @@
+{
+ "dataset": "cic",
+ "name": "cic_attacks",
+ "attacks": [
+  "hsj",
+  "pgd",
+  "mimicry"
+ ],
+ "num_packets": 20,
+ "trees": 100,
+ "seed": 42,
+ "min_family": 100,
+ "max_benign": 1000000,
+ "sample_frac": 1.0,
+ "max_attack": 0,
+ "workers": 8,
+ "chunk": 8,
+ "hsj_max_iter": 50,
+ "hsj_max_eval": 10000,
+ "hsj_init_eval": 100,
+ "hsj_init_size": 100,
+ "hsj_init": "benign",
+ "hsj_batch": 1024,
+ "benign_pool": 10000,
+ "reuse_hsj": "",
+ "pgd_eps": [
+  0.001,
+  0.002,
+  0.005,
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.2,
+  0.5,
+  1.0
+ ],
+ "pgd_iter": 50,
+ "pgd_conf": 0.9,
+ "mlp_hidden": [
+  128,
+  64
+ ],
+ "mlp_benign": 100000,
+ "mimic_candidates": 200,
+ "mimic_batch": 200
+}

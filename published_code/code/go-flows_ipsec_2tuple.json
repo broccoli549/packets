@@ -1,0 +1,35 @@
+{
+    "version": "v2",
+    "_comment": "Per-packet features that stay observable under IPsec ESP (transport mode) and also exist in the CESNET PPI: packet length, inter-arrival time and direction. One row per bidirectional 2-tuple flow; every accumulate(...) column is a per-packet list in packet order. accumulate(_interPacketTimeMicroseconds) has one entry less than the other lists (no value for the first packet): prepend 0. Truncation to the first 20 packets and zero-padding happen in make_packet_csvs.py.",
+    "preprocessing": {
+        "flows": [
+            {
+                "_comment_key": "2-tuple (host pair), bidirectional: A->B and B->A packets share one flow, 'forward' = direction of the first packet. Under ESP the outer protocol field is always 50 and ports are encrypted, so only the host pair is visible.",
+                "key_features": [
+                    "sourceIPAddress",
+                    "destinationIPAddress"
+                ],
+                "bidirectional": true,
+
+                "_comment_timeouts": "go-flows timeouts are in SECONDS. active 60 s, idle 5 s: with a host-pair key, the idle timeout determines how often a new flow starts. Same values for CIC-IDS2017, TII-SSRC-23 and the re-aggregation of CESNET-CC25 in make_packet_csvs.py.",
+                "active_timeout": 60,
+                "idle_timeout": 5,
+
+                "_comment_expire": "go-flows ends TCP flows on FIN/RST by default. TCP flags are encrypted under ESP, and with a host-pair key one closing connection would cut the flow for all traffic of that pair, so the expiry is off.",
+                "_expire_TCP": false,
+
+                "features": [
+                    "flowStartMicroseconds",
+                    "flowEndMicroseconds",
+                    "sourceIPAddress",
+                    "destinationIPAddress",
+                    "packetTotalCount",
+
+                    {"accumulate": ["flowDirection"]},
+                    {"accumulate": ["ipTotalLength"]},
+                    {"accumulate": ["_interPacketTimeMicroseconds"]}
+                ]
+            }
+        ]
+    }
+}
